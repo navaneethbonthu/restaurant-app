@@ -1,0 +1,15 @@
+<nav class="bottom-nav">
+  <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+    <i class="pi pi-home"></i><span>Home</span>
+  </a>
+  <a routerLink="/menu" routerLinkActive="active">
+    <i class="pi pi-list"></i><span>Menu</span>
+  </a>
+  <a routerLink="/cart" routerLinkActive="active">
+    <span class="icon-wrap">
+      <i class="pi pi-shopping-cart"></i>
+      <b class="badge" *ngIf="(cart.count$ | async)! > 0">{{ cart.count$ | async }}</b> 
+    </span>
+    <span>Cart</span>
+  </a>
+</nav>

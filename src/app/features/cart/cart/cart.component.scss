@@ -1,0 +1,146 @@
+.title {
+    margin: 8px 0 12px;
+    font-size: 1.3rem;
+}
+
+.list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.line {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 10px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, .08);
+
+    img {
+        width: 76px;
+        height: 76px;
+        border-radius: 10px;
+        object-fit: cover;
+        background: #eee;
+        flex: 0 0 auto;
+    }
+}
+
+.meta {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    h3 {
+        margin: 0;
+        font-size: .95rem;
+    }
+
+    .unit {
+        color: #777;
+        font-size: .8rem;
+    }
+}
+
+.right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+}
+
+.remove {
+    width: 44px;
+    height: 44px;
+    border: 0;
+    background: transparent;
+    color: #c92a2a;
+    font-size: 1.1rem;
+    cursor: pointer;
+}
+
+.summary {
+    margin-top: 16px;
+    padding: 16px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, .08);
+
+    h3 {
+        margin: 0 0 10px;
+    }
+}
+
+.sum-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    color: #444;
+}
+
+.sum-row.total {
+    border-top: 1px dashed #ccc;
+    margin-top: 6px;
+    padding-top: 12px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: #000;
+}
+
+.hint {
+    margin: 4px 0 0;
+    font-size: .8rem;
+    color: #2b8a3e;
+}
+
+// leaves room so the sticky button doesn't cover the summary
+:host {
+    display: block;
+    padding-bottom: 84px;
+}
+
+.checkout-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    z-index: 9;
+    bottom: calc(60px + env(safe-area-inset-bottom));
+    padding: 10px 16px;
+    background: #fff;
+    border-top: 1px solid #eee;
+
+    .go {
+        width: 100%;
+        height: 46px;
+    }
+}
+
+@media (min-width: 992px) {
+    .checkout-bar {
+        bottom: 0;
+    }
+
+    :host {
+        max-width: 720px;
+        margin: 0 auto;
+    }
+}
+
+.empty {
+    text-align: center;
+    padding: 56px 16px;
+    color: #777;
+
+    .big {
+        font-size: 3.5rem;
+    }
+
+    h3 {
+        margin: 8px 0 4px;
+        color: #333;
+    }
+}

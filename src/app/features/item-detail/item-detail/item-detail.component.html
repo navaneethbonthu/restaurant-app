@@ -1,0 +1,56 @@
+<ng-container *ngIf="vm$ | async as vm; else loading">
+
+  <ng-container *ngIf="vm.item as item; else notFound">
+    <div class="detail">
+      <div class="hero">
+        <!-- Above the fold, so it is NOT lazy-loaded. Width/height stop the layout jumping. -->
+        <img [src]="item.image" [alt]="item.name" width="600" height="260"
+             decoding="async" (error)="onImgError($event)">
+        <button type="button" class="back" (click)="back()" aria-label="Go back">
+          <i class="pi pi-arrow-left" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div class="info">
+        <div class="row">
+          <span class="veg" [class.nonveg]="!item.isVeg"
+                [attr.aria-label]="item.isVeg ? 'Vegetarian' : 'Non-vegetarian'"></span>
+          <span class="rating">⭐ {{ item.rating }}</span>
+        </div>
+        <h1>{{ item.name }}</h1>
+        <p class="price">₹{{ item.price }}</p>
+        <p class="desc">{{ item.description }}</p>
+      </div>
+    </div>
+
+    <div class="action-bar">
+      <app-quantity-selector [quantity]="qty" (increase)="inc()" (decrease)="dec()"></app-quantity-selector>
+      <button pButton type="button" class="add-btn"
+              [label]="'Add to Cart · ₹' + (item.price * qty)"
+              (click)="addToCart(item)"></button>
+    </div>
+  </ng-container>
+
+</ng-container>
+
+<!-- Shown only while the menu is loading -->
+<ng-template #loading>
+  <div class="detail">
+    <p-skeleton height="260px" borderRadius="0"></p-skeleton>
+    <div class="info">
+      <p-skeleton width="30%" height="16px"></p-skeleton>
+      <p-skeleton width="70%" height="28px" styleClass="mt-2"></p-skeleton>
+      <p-skeleton width="25%" height="24px" styleClass="mt-2"></p-skeleton>
+      <p-skeleton width="100%" height="14px" styleClass="mt-2"></p-skeleton>
+    </div>
+  </div>
+</ng-template>
+
+<!-- Shown only when the id doesn't exist, e.g. /item/999 -->
+<ng-template #notFound>
+  <div class="empty">
+    <div class="big">😕</div>
+    <h3>Item not found</h3>
+    <button pButton type="button" label="Back to Menu" routerLink="/menu"></button>
+  </div>
+</ng-template>

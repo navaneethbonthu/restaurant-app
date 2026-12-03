@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { PwaService } from './core/services/pwa.service';
 
 @Component({
   selector: 'app-root',
@@ -6,5 +7,6 @@ import { Component } from '@angular/core';
   styleUrls: ['./app.component.scss']
 })
 export class AppComponent {
-  title = 'restaurant-app';
+  // title = 'restaurant-app';
+  constructor(public pwa: PwaService) {}
 }

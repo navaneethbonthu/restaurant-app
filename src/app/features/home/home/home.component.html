@@ -1,0 +1,36 @@
+<!-- Hero -->
+<section class="hero">
+  <h1>Hungry? Get your favourites delivered fast.</h1>
+  <p>Fresh food from Tasty Bites, hot at your door in 30-40 mins.</p>
+  <button pButton type="button" label="Order Now" icon="pi pi-arrow-right"
+          iconPos="right" routerLink="/menu"></button>
+</section>
+
+<!-- Categories -->
+<h2 class="section-title">Categories</h2>
+<div class="chips">
+  <a class="chip" *ngFor="let c of categories$ | async; trackBy: trackById"
+     routerLink="/menu" [queryParams]="{ category: c.id }">
+    <span class="emoji">{{ c.icon }}</span>
+    <span>{{ c.name }}</span>
+  </a>
+</div>
+
+<!-- Offers -->
+<h2 class="section-title">Offers for you</h2>
+<p-carousel [value]="offers" [numVisible]="1" [numScroll]="1"
+            [circular]="true" [autoplayInterval]="3500" [showIndicators]="true">
+  <ng-template let-offer pTemplate="item">
+    <div class="offer" [style.background]="offer.color">
+      <h3>{{ offer.title }}</h3>
+      <p>{{ offer.text }}</p>
+    </div>
+  </ng-template>
+</p-carousel>
+
+<!-- Popular -->
+<h2 class="section-title">Popular items</h2>
+<div class="food-grid">
+  <app-food-card *ngFor="let item of popular$ | async; trackBy: trackById"
+                 [item]="item" (add)="onAdd($event)"></app-food-card>
+</div>

@@ -1,0 +1,39 @@
+<div class="wrap" *ngIf="order as o">
+    <div class="check"><i class="pi pi-check"></i></div>
+    <h2>Order placed!</h2>
+    <p class="sub">Thank you, {{ o.customer.name }}. We're preparing your
+        food.</p>
+
+    <div class="card">
+        <div class="row"><span>Order ID</span><strong>{{ o.id }}</strong></div>
+        <div class="row"><span>Placed on</span><span>{{ o.date | date: 'medium'
+                }}</span></div>
+        <div class="row"><span>Type</span><span>{{ o.type === 'delivery' ?
+                'Delivery' : 'Pickup' }}</span></div>
+        <div class="row"><span>Estimated time</span><strong>{{ eta
+                }}</strong></div>
+        <div class="row" *ngIf="o.address"><span>Deliver to</span><span
+                class="right">{{ o.address }}</span></div>
+        <div class="row"><span>Contact</span><span>{{ o.customer.phone
+                }}</span></div>
+    </div>
+
+    <div class="card">
+        <h3>Items</h3>
+        <div class="row" *ngFor="let x of o.items">
+            <span>{{ x.quantity }} × {{ x.item.name }}</span>
+            <span>₹{{ x.item.price * x.quantity }}</span>
+        </div>
+        <hr>
+        <div class="row"><span>Subtotal</span><span>₹{{ o.subtotal
+                }}</span></div>
+        <div class="row"><span>Tax</span><span>₹{{ o.tax }}</span></div>
+        <div class="row"><span>Delivery fee</span><span>{{ o.deliveryFee === 0 ?
+                'FREE' : '₹' + o.deliveryFee }}</span></div>
+        <div class="row total"><span>Total</span><span>₹{{ o.total
+                }}</span></div>
+    </div>
+
+    <button pButton type="button" class="home-btn" label="Back to Home"
+        icon="pi pi-home" routerLink="/"></button>
+</div>

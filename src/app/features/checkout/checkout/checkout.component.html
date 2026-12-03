@@ -1,0 +1,91 @@
+<h2 class="title">Checkout</h2>
+
+<form [formGroup]="form" (ngSubmit)="placeOrder()" novalidate>
+
+  <!-- Delivery or pickup -->
+  <section class="card">
+    <h3>Order type</h3>
+    <div class="toggle">
+      <button type="button" [class.active]="isDelivery" (click)="setType('delivery')">
+        <i class="pi pi-truck"></i> Delivery
+      </button>
+      <button type="button" [class.active]="!isDelivery" (click)="setType('pickup')">
+        <i class="pi pi-shopping-bag"></i> Pickup
+      </button>
+    </div>
+    <p class="note" *ngIf="!isDelivery">Pick up from Tasty Bites, Madhapur, Hyderabad. No delivery fee.</p>
+  </section>
+
+  <!-- Customer details -->
+  <section class="card">
+    <h3>Your details</h3>
+
+    <div class="field">
+      <label for="name">Full name</label>
+      <input id="name" pInputText formControlName="name" autocomplete="name" placeholder="e.g. Ravi Kumar">
+      <small class="err" *ngIf="showError('name')">Enter your name (at least 3 letters).</small>
+    </div>
+
+    <div class="field">
+      <label for="phone">Mobile number</label>
+      <input id="phone" pInputText formControlName="phone" type="tel" inputmode="numeric"
+             maxlength="10" autocomplete="tel" placeholder="10-digit number">
+      <small class="err" *ngIf="showError('phone')">Enter a valid 10-digit mobile number.</small>
+    </div>
+
+    <div class="field">
+      <label for="email">Email</label>
+      <input id="email" pInputText formControlName="email" type="email" autocomplete="email" placeholder="you@example.com">
+      <small class="err" *ngIf="showError('email')">Enter a valid email address.</small>
+    </div>
+  </section>
+
+  <!-- Delivery address (hidden for pickup) -->
+  <section class="card" *ngIf="isDelivery">
+    <h3>Delivery address</h3>
+
+    <div class="field">
+      <label for="address">Address</label>
+      <textarea id="address" pInputTextarea formControlName="address" rows="3"
+                autocomplete="street-address" placeholder="House no, street, area"></textarea>
+      <small class="err" *ngIf="showError('address')">Address is required for delivery.</small>
+    </div>
+
+    <div class="field">
+      <label for="pincode">Pincode</label>
+      <input id="pincode" pInputText formControlName="pincode" inputmode="numeric"
+             maxlength="6" autocomplete="postal-code" placeholder="6 digits">
+      <small class="err" *ngIf="showError('pincode')">Enter a valid 6-digit pincode.</small>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3>Notes <span class="opt">(optional)</span></h3>
+    <textarea pInputTextarea formControlName="notes" rows="2" placeholder="Less spicy, extra napkins..."></textarea>
+  </section>
+
+  <!-- Final review -->
+  <section class="card" *ngIf="totals$ | async as t">
+    <h3>Review order</h3>
+
+    <div class="item" *ngFor="let x of items$ | async">
+      <span>{{ x.quantity }} × {{ x.item.name }}</span>
+      <span>₹{{ x.item.price * x.quantity }}</span>
+    </div>
+
+    <hr>
+    <div class="sum-row"><span>Subtotal</span><span>₹{{ t.subtotal }}</span></div>
+    <div class="sum-row"><span>Tax (5%)</span><span>₹{{ t.tax }}</span></div>
+    <div class="sum-row">
+      <span>{{ isDelivery ? 'Delivery fee' : 'Pickup' }}</span>
+      <span>{{ t.deliveryFee === 0 ? 'FREE' : '₹' + t.deliveryFee }}</span>
+    </div>
+    <div class="sum-row total"><span>Total to pay</span><span>₹{{ t.total }}</span></div>
+    <p class="note">Payment is collected on {{ isDelivery ? 'delivery' : 'pickup' }} (cash or UPI).</p>
+  </section>
+
+  <div class="place-bar" *ngIf="totals$ | async as t">
+    <button pButton type="submit" class="go" [disabled]="placing"
+            [label]="'Place Order · ₹' + t.total"></button>
+  </div>
+</form>

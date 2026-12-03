@@ -1,0 +1,46 @@
+
+<ng-container *ngIf="items$ | async as items; else loading">
+  <div class="sticky-bar">
+  <span class="p-input-icon-left search-box">
+    <i class="pi pi-search"></i>
+    <input pInputText type="search" placeholder="Search food..."
+           [formControl]="searchControl" />
+  </span>
+
+  <div class="tabs">
+    <button type="button" class="tab" [class.active]="(selectedCategory$ | async) === 0"
+            (click)="selectCategory(0)">All</button>
+    <button type="button" class="tab" *ngFor="let c of categories$ | async; trackBy: trackById"
+            [class.active]="(selectedCategory$ | async) === c.id"
+            (click)="selectCategory(c.id)">
+      {{ c.icon }} {{ c.name }}
+    </button>
+  </div>
+</div>
+
+<ng-container *ngIf="items$ | async as items">
+  <div class="food-grid" *ngIf="items.length; else empty">
+    <app-food-card *ngFor="let item of items; trackBy: trackById"
+                   [item]="item" (add)="onAdd($event)"></app-food-card>
+  </div>
+
+  <ng-template #empty>
+    <div class="empty">
+      <div class="big">🍽️</div>
+      <h3>No items found</h3>
+      <p>Try a different search or category.</p>
+      <button pButton type="button" label="Clear filters" (click)="clearSearch()"></button>
+    </div>
+  </ng-template>
+</ng-container>
+</ng-container>
+
+<ng-template #loading>
+  <div class="food-grid">
+    <app-food-card-skeleton *ngFor="let n of [1,2,3,4,5,6]"></app-food-card-skeleton>
+  </div>
+</ng-template>
+
+<app-food-card *ngFor="let item of items$ | async; let i = index; trackBy: trackById"
+               [item]="item" [eager]="i < 2" (add)="onAdd($event)"></app-food-card>
+

@@ -1,0 +1,12 @@
+<header class="header">
+  <a routerLink="/" class="brand">🍴 Tasty Bites</a>
+
+  <!-- desktop links only -->
+  <nav class="links">
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+    <a routerLink="/menu" routerLinkActive="active">Menu</a>
+    <a routerLink="/cart" routerLinkActive="active">Cart ({{ cart.count$ | async }})</a>
+  </nav>
+
+  <a routerLink="/menu" class="search" aria-label="Search"><i class="pi pi-search"></i></a>
+</header>
