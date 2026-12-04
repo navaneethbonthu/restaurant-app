@@ -2,6 +2,11 @@
 body {
     font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 }
+@font-face {
+  font-family: 'primeicons';
+  font-display: swap;
+  src: url('/assets/fonts/primeicons.woff2') format('woff2');
+}
 
 .food-grid {
     display: grid;

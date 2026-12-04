@@ -79,3 +79,18 @@ p {
         background: #c92a2a;
     }
 }
+
+.add-btn {
+    min-height: 44px;
+    padding: 0 20px;
+    border: 0;
+    border-radius: 8px;
+    background: #c2410c;
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:hover {
+        background: #9a3412;
+    }
+}
